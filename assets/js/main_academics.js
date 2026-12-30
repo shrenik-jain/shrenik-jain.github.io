@@ -8,6 +8,18 @@
 document.addEventListener('DOMContentLoaded', () => {
   "use strict";
 
+  const certToggle = document.querySelector('.cert-toggle');
+  const additionalCerts = document.getElementById('additional-certs');
+  additionalCerts.hidden = true;
+  certToggle.hidden = false;
+  certToggle.addEventListener('click', () => {
+    additionalCerts.hidden = !additionalCerts.hidden;
+    certToggle.setAttribute('aria-expanded', String(!additionalCerts.hidden));
+    if (additionalCerts.hidden) {
+      certToggle.scrollIntoView({ block: 'nearest' });
+    }
+  });
+
   /**
    * Mobile nav toggle
    */

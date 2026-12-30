@@ -77,7 +77,9 @@
       e.preventDefault();
       closeMobileNav();
 
-      if (url.hash) {
+      if (link.matches(".logo")) {
+        window.scrollTo(0, 0);
+      } else if (url.hash) {
         var target = document.querySelector(url.hash);
         if (target) {
           var reduced =

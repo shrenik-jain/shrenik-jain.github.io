@@ -414,6 +414,13 @@ body.gravity-page {
   }
 }
 
+@media (max-width: 390px) {
+  .gravity-hud { padding-inline: .75rem; }
+  .gravity-hud__badge { letter-spacing: .025em; font-size: .625rem; }
+  .gravity-hud__top { gap: .3rem; }
+  .gravity-hud__chip { padding-inline: .375rem; }
+}
+
 @media (max-width: 576px) {
   .gravity-moon__video {
     object-position: center center;

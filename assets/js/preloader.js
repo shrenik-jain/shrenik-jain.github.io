@@ -1,9 +1,21 @@
 /**
  * Premium page loader — minimum display time, curtain exit, reduced-motion fallback.
+ * Plays once per browser session; the inline <head> script adds .preloader-skip afterwards.
  */
 (function () {
   var preloader = document.getElementById("preloader");
   if (!preloader) {
+    return;
+  }
+
+  try {
+    sessionStorage.setItem("sj:visited", "1");
+  } catch (err) {
+    /* storage disabled — loader simply plays on every page */
+  }
+
+  if (document.documentElement.classList.contains("preloader-skip")) {
+    preloader.remove();
     return;
   }
 

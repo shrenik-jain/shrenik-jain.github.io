@@ -1401,7 +1401,7 @@ h5.company-name {
 
 .header .logo {
   transition: 0.3s;
-  cursor: default;
+  cursor: pointer;
 }
 
 /* Brand: pill + 3D flip (name ↔ logo). Perspective on .header-brand-flip so parent .header-brand stays transform-free (preserves 3D). */
@@ -1649,7 +1649,7 @@ h5.company-name {
   }
 }
 
-.header .header-social-links {
+.header .header-tools {
   padding-right: 30px;
   text-align: right;
 }
@@ -1742,7 +1742,7 @@ h5.company-name {
     padding: 0;
   }
 
-  .header .header-social-links {
+  .header .header-tools {
     justify-self: end;
     justify-content: flex-end;
     display: flex;
@@ -1931,7 +1931,7 @@ h5.company-name {
 # Mobile Navigation
 --------------------------------------------------------------*/
 @media (max-width: 1279px) {
-  .header .header-social-links {
+  .header .header-tools {
     display: none !important;
   }
 
@@ -2120,23 +2120,6 @@ h5.company-name {
   padding-top: 1.15rem;
   margin-top: auto;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.testament-item__avatar {
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: rgba(85, 129, 237, 0.12);
-  border: 1px solid rgba(85, 129, 237, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-secondary);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: #7a9df5;
 }
 
 .testaments .testament-item .profile {
@@ -3685,14 +3668,14 @@ body.page-projects-thumbs-img .projects-page-gallery .project-card:hover .projec
   margin: 0 0 5px 0;
 }
 
-.hero h2 span {
+.hero h2 span:not(.hero-intro) {
   position: relative;
   z-index: 1;
   padding: 0 5px;
   display: inline-block;
 }
 
-.hero h2 span:before {
+.hero h2 span:not(.hero-intro):before {
   content: "";
   position: absolute;
   height: 50%;
@@ -3784,114 +3767,51 @@ body.page-projects-thumbs-img .projects-page-gallery .project-card:hover .projec
   outline: 2px solid var(--Gradient, var(--color-outline));
 }
 
-/* Homepage — hidden link to gravity.html (secret lab) */
-.hero-secret-wrap {
-  margin: 1.35rem 0 0;
-  padding: 0;
-  line-height: 0;
+/* Unwind — gravity playground link */
+.hero .wormhole-wrap {
+  margin: 1rem 0 0;
+  line-height: 1;
 }
-
-.hero-secret-lab {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.45rem;
+.hero .wormhole-wrap .wormhole-link {
+  display: inline-grid;
+  justify-items: center;
   text-decoration: none;
-  opacity: 0.38;
-  transform: scale(0.92);
-  transition:
-    opacity 0.45s ease,
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.45s ease;
-  filter: saturate(0.85);
+  border-radius: .5rem;
 }
-
-.hero-secret-lab:hover,
-.hero-secret-lab:focus-visible {
-  opacity: 1;
-  transform: scale(1.04);
-  filter: saturate(1.2) drop-shadow(0 2px 10px rgba(232, 184, 106, 0.25)) drop-shadow(0 0 16px rgba(196, 106, 144, 0.3));
-  outline: none;
+.wormhole-scene {
+  opacity: .65;
+  transition: opacity .3s ease, transform .35s ease;
 }
-
-.hero-secret-lab__glyph {
-  display: block;
-  line-height: 0;
+.wormhole-swirl, .wormhole-ring {
+  transform-box: fill-box;
+  transform-origin: center;
 }
-
-.hero-secret-lab__svg {
-  display: block;
-  width: 32px;
-  height: 40px;
+.wormhole-swirl { animation: vortex-spin 16s linear infinite; }
+.wormhole-ring { animation: vortex-depth 5s ease-in infinite; }
+@keyframes vortex-spin {
+  to { transform: rotate(360deg); }
 }
-
-.hero-secret-lab__egg {
-  transform-origin: 18px 24px;
-  animation: hero-secret-egg-wobble 4.5s ease-in-out infinite;
+@keyframes vortex-depth {
+  0% { transform: scale(1.2); opacity: 0; }
+  35% { opacity: .85; }
+  100% { transform: scale(.43); opacity: 0; }
 }
-
-.hero-secret-lab:hover .hero-secret-lab__egg,
-.hero-secret-lab:focus-visible .hero-secret-lab__egg {
-  animation-duration: 2.2s;
-}
-
-.hero-secret-lab__shadow {
-  transition: opacity 0.4s ease;
-}
-
-.hero-secret-lab:hover .hero-secret-lab__shadow,
-.hero-secret-lab:focus-visible .hero-secret-lab__shadow {
-  opacity: 0.85;
-}
-
-.hero-secret-lab__hint {
-  font-family: var(--font-secondary);
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
+.wormhole-hint {
+  font-size: .6rem;
+  letter-spacing: .14em;
   text-transform: uppercase;
-  color: rgba(168, 178, 210, 0.55);
+  color: #cbd6fa;
   opacity: 0;
-  max-height: 0;
-  overflow: hidden;
-  transition:
-    opacity 0.35s ease,
-    max-height 0.35s ease,
-    color 0.35s ease;
+  transition: opacity .25s ease;
 }
-
-.hero-secret-lab:hover .hero-secret-lab__hint,
-.hero-secret-lab:focus-visible .hero-secret-lab__hint {
-  opacity: 1;
-  max-height: 1.5rem;
-  color: rgba(200, 212, 245, 0.92);
-}
-
-@keyframes hero-secret-egg-wobble {
-  0%,
-  100% {
-    transform: rotate(-5deg) translateY(0);
-  }
-
-  50% {
-    transform: rotate(5deg) translateY(-2px);
-  }
-}
-
-@media (max-width: 768px) {
-  .hero-secret-lab__svg {
-    width: 28px;
-    height: 35px;
-  }
-}
+.wormhole-link:is(:hover, :focus-visible) .wormhole-hint { opacity: 1; }
+.wormhole-link:is(:hover, :focus-visible) .wormhole-scene { opacity: 1; transform: scale(1.08); }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-secret-lab__egg {
-    animation: none;
-  }
-
-  .hero-secret-lab,
-  .hero-secret-lab__hint,
+  .wormhole-swirl, .wormhole-ring { animation: none; }
+  .wormhole-link:is(:hover, :focus-visible) .wormhole-scene { transform: none; }
+  .wormhole-scene,
+  .wormhole-hint,
   .page-header .cta-btn::before,
   .hero .btn-get-started::before,
   .contact .php-email-form button[type=submit]::before,
