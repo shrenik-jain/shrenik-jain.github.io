@@ -36,17 +36,10 @@
       return;
     }
 
-    var HOLD_MS = 2600;
+    var ROTATION_MS = 3600;
     var index = Math.max(0, words.findIndex(function (w) {
       return w.classList.contains("is-active");
     }));
-
-    function fitTo(word) {
-      win.style.width = Math.ceil(word.getBoundingClientRect().width) + "px";
-    }
-
-    win.classList.add("is-enhanced");
-    fitTo(words[index]);
 
     window.setInterval(function () {
       if (document.hidden) {
@@ -60,21 +53,10 @@
       current.classList.add("is-leaving");
       window.setTimeout(function () {
         current.classList.remove("is-leaving");
-      }, 700);
+      }, 300);
 
       next.classList.add("is-active");
-      fitTo(next);
-    }, HOLD_MS);
-
-    window.addEventListener("resize", function () {
-      fitTo(words[index]);
-    }, { passive: true });
-
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () {
-        fitTo(words[index]);
-      });
-    }
+    }, ROTATION_MS);
   }
 
   function initPointerEffects() {

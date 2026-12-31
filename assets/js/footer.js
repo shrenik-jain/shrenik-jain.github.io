@@ -26,7 +26,7 @@
     <div class="booking-panel">
       <div class="booking-bar">
         <h2 id="booking-title"><i class="bi bi-calendar3" aria-hidden="true"></i>30-minute call</h2>
-        <a target="_blank" rel="noopener">Open Calendly <span aria-hidden="true">↗</span></a>
+        <a target="_blank" rel="noopener">Open Calendly <span class="link-arrow" aria-hidden="true">↗</span></a>
         <button type="button" aria-label="Close scheduler" autofocus><i class="bi bi-x-lg" aria-hidden="true"></i></button>
       </div>
       <div class="booking-body">

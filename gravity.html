@@ -3,14 +3,14 @@
 
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
 
-  <title>Gravity | Shrenik Jain</title>
-  <meta name="description" content="Interactive canvas gravity toy—a small front-end experiment on Shrenik Jain's site, separate from the main portfolio.">
+  <title>Unwind | Shrenik Jain</title>
+  <meta name="description" content="Create black holes and bend trails of stardust in Unwind, an interactive gravity playground by Shrenik Jain.">
   <meta name="keywords" content="interactive demo, canvas, JavaScript, gravity simulation">
   <meta name="author" content="Shrenik Jain">
   <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#05060d">
 
   <!-- Canonical -->
   <link href="https://shrenik-jain.github.io/gravity.html" rel="canonical">
@@ -19,8 +19,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Shrenik Jain">
   <meta property="og:url" content="https://shrenik-jain.github.io/gravity.html">
-  <meta property="og:title" content="Gravity | Shrenik Jain">
-  <meta property="og:description" content="Interactive canvas gravity toy—a small front-end experiment on Shrenik Jain's site, separate from the main portfolio.">
+  <meta property="og:title" content="Unwind | Shrenik Jain">
+  <meta property="og:description" content="Create black holes and bend trails of stardust in Unwind, an interactive gravity playground by Shrenik Jain.">
   <meta property="og:image" content="https://shrenik-jain.github.io/assets/img/favicons/android-chrome-512x512.png">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
@@ -29,8 +29,8 @@
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Gravity | Shrenik Jain">
-  <meta name="twitter:description" content="Interactive canvas gravity toy—a small front-end experiment on Shrenik Jain's site, separate from the main portfolio.">
+  <meta name="twitter:title" content="Unwind | Shrenik Jain">
+  <meta name="twitter:description" content="Create black holes and bend trails of stardust in Unwind, an interactive gravity playground by Shrenik Jain.">
   <meta name="twitter:image" content="https://shrenik-jain.github.io/assets/img/favicons/android-chrome-512x512.png">
 
   <!-- Favicons -->
@@ -40,63 +40,76 @@
   <link rel="manifest" href="assets/img/favicons/site.webmanifest">
   <link rel="mask-icon" href="assets/img/favicons/safari-pinned-tab.svg" color="#5581ed">
   <link rel="shortcut icon" href="assets/img/favicons/favicon.ico">
-  <meta name="msapplication-TileColor" content="#000000">
+  <meta name="msapplication-TileColor" content="#05060d">
   <meta name="msapplication-config" content="assets/img/favicons/browserconfig.xml">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Quicksand:wght@500;600;700&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <link href="assets/css/gravity.css?v=3" rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/css/gravity.css?v=6">
 </head>
 
-<body class="gravity-page">
-  <canvas id="c" aria-label="Gravity simulation canvas"></canvas>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="c" tabindex="0" aria-label="Gravity playground" aria-describedby="keyboard"></canvas>
 
-  <div class="gravity-moon" aria-hidden="true">
-    <video
-      class="gravity-moon__video"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="auto"
-      width="1920"
-      height="1078"
-    >
-      <source src="assets/img/black_hole.webm" type="video/webm">
-      <source src="assets/img/black_hole.mp4" type="video/mp4">
-    </video>
-  </div>
-
-  <div class="gravity-vignette" aria-hidden="true"></div>
-
-  <div class="gravity-hud">
-    <header class="gravity-hud__top">
-      <a href="index.html" class="gravity-hud__chip gravity-hud__back">
-        <span class="gravity-hud__back-icon" aria-hidden="true">←</span>
-        Home
-      </a>
-      <button type="button" class="gravity-hud__chip gravity-hud__badge" aria-label="Show instructions">Unwind</button>
-      <button type="button" class="gravity-hud__chip gravity-hud__controls" id="gravity-controls-toggle" aria-expanded="false" aria-controls="gravity-gui">Controls</button>
-    </header>
-
-    <div class="gravity-hud__intro">
-      <h1 class="gravity-hud__title">Unwind</h1>
-      <p class="gravity-hud__lead">A playful particle field. Spawn black holes, drag them around, and watch the trails bend.</p>
+  <header>
+    <a href="index.html" class="back"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back</a>
+    <div class="brand" aria-hidden="true">Unwind</div>
+    <div class="tools">
+      <button data-panel="settings" aria-label="Settings" title="Settings"><i class="bi bi-sliders2"></i></button>
+      <button id="fullscreen" aria-label="Enter fullscreen" title="Enter fullscreen" hidden><i class="bi bi-arrows-fullscreen"></i></button>
     </div>
+  </header>
 
-    <ul class="gravity-hud__hints">
-      <li><kbd>Click</kbd> Spawn</li>
-      <li><kbd>Drag</kbd> Move</li>
-      <li><kbd>2× click</kbd> Collapse</li>
-    </ul>
+  <main>
+    <div class="intro">
+      <h1>Unwind</h1>
+      <p>Take a moment. Create your own universe.</p>
+    </div>
+  </main>
 
-    <div id="gravity-gui" class="gravity-gui-shell" aria-label="Simulation controls"></div>
+  <div class="dock">
+    <p class="hint"><i class="bi bi-mouse" aria-hidden="true"></i><span>Click anywhere to begin</span></p>
+    <nav aria-label="Simulation controls">
+      <button id="reset" aria-label="Reset simulation" title="Reset simulation"><i class="bi bi-arrow-counterclockwise"></i></button>
+      <button id="pause" aria-label="Pause" title="Pause"><i class="bi bi-pause-fill"></i></button>
+      <span class="divider"></span>
+      <button data-panel="palette" aria-label="Color palette" title="Color palette"><i class="bi bi-palette"></i></button>
+      <button data-panel="help" aria-label="How to play" title="How to play"><i class="bi bi-question-circle"></i></button>
+    </nav>
   </div>
+  <div id="status" role="status"></div>
 
-  <script src="assets/js/gravity.js"></script>
+  <dialog aria-labelledby="panel-title">
+    <div class="panel-head">
+      <h2 id="panel-title"></h2>
+      <button id="close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <section id="settings" hidden>
+      <label for="count">Particles <output for="count"></output></label>
+      <input type="range" id="count" min="0" max="3000" step="10" value="500">
+      <label for="gravity">Gravity <output for="gravity"></output></label>
+      <input type="range" id="gravity" min="0" max="5" step="0.01" value="0.07">
+      <label for="size">Black hole size <output for="size"></output></label>
+      <input type="range" id="size" min="8" max="60" value="15">
+      <label for="limit">Collapse radius <output for="limit"></output></label>
+      <input type="range" id="limit" min="30" max="200" value="80">
+      <label class="toggle">Black holes attract each other <input id="interact" type="checkbox" role="switch" checked></label>
+      <button id="defaults">Reset to defaults</button>
+    </section>
+    <section id="palette" hidden></section>
+    <section id="help" hidden>
+      <p><strong id="create-label">Click</strong> to create a black hole.</p>
+      <p><strong>Drag</strong> to move it through the particles.</p>
+      <p><strong id="collapse-label">Double-click</strong> a black hole to collapse it.</p>
+      <p>Bring two together to merge them. A black hole collapses when it grows past its radius limit.</p>
+      <p id="keyboard">Focus the canvas and use the arrow keys to move the cursor. Enter creates or grabs a black hole. Enter again releases it. Delete collapses it. Space pauses or resumes.</p>
+    </section>
+  </dialog>
+  <script src="assets/js/gravity.js?v=10"></script>
 </body>
-
 </html>

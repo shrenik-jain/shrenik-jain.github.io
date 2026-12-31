@@ -111,16 +111,17 @@
         <ul>
           <li><a href="skills.html" class="active underline">Skills</a></li>
           <li><a href="projects.html">Projects</a></li>
-          <li><a href="work.html">Work</a></li>
-          <!-- <li class="dropdown"><a href="work.html"><span>Work</span> <i class="bi bi-chevron-down dropdown-indicator"></i></a>
+          <li class="dropdown"><a href="work.html"><span>Work</span> <i class="bi bi-chevron-down dropdown-indicator"></i></a>
             <ul>
               <li><a href="work.html#employment">EMPLOYMENT</a></li>
+              <li><a href="work.html#research">RESEARCH</a></li>
               <li><a href="work.html#consulting">CONSULTING</a></li>
             </ul>
-          </li> -->
+          </li>
           <li class="dropdown"><a href="academics.html"><span>Academics</span> <i class="bi bi-chevron-down dropdown-indicator"></i></a>
             <ul>
               <li><a href="academics.html#education">EDUCATION</a></li>
+              <li><a href="academics.html#leadership">LEADERSHIP</a></li>
               <li><a href="academics.html#certifications">CERTIFICATIONS</a></li>
             </ul>
           </li>
@@ -146,20 +147,26 @@
           <div class="col-lg-6 text-center">
             <h2>Skills</h2>
             <p>If my skills feel like a good fit for your freelance project or you're hiring, let's connect and talk next steps.</p>
-            <a class="cta-btn" data-schedule href="https://calendly.com/shrenikkjain/30min" target="_blank" rel="noopener"><span class="btn-cta-text">Schedule Time</span></a>
           </div>
         </div>
       </div>
     </div><!-- End Page Header -->
 
     <!-- ======= Services Section ======= -->
-    <section id="services" class="services">
+    <section id="services" class="services skills-gallery">
       <div class="container">
 
-        <div class="row gy-4 gx-md-3 gx-lg-4">
+        <div class="project-filters" role="group" aria-label="Filter skills by area">
+          <button type="button" class="project-filters__chip is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="project-filters__chip" data-filter="ml" aria-pressed="false">AI &amp; ML</button>
+          <button type="button" class="project-filters__chip" data-filter="engineering" aria-pressed="false">Software Engineering</button>
+          <button type="button" class="project-filters__chip" data-filter="infrastructure" aria-pressed="false">Infrastructure</button>
+        </div>
+
+        <div class="row gy-4 gx-md-3 gx-lg-4 justify-content-center">
           
-          <div class="col-lg-4 col-md-6 d-flex">
-            <div class="service-item position-relative">
+          <div class="col-lg-4 col-md-6">
+            <div class="service-item position-relative w-100" data-category="engineering">
               <i class="bi bi-code-slash"></i>
               <h4>Languages</h4>
               <p class="skill-tags">
@@ -175,8 +182,8 @@
             </div>
           </div><!-- End Service Item -->
 
-          <div class="col-lg-4 col-md-6 d-flex">
-            <div class="service-item position-relative">
+          <div class="col-lg-4 col-md-6">
+            <div class="service-item position-relative w-100" data-category="ml">
               <i class="bi bi-cpu"></i>
               <h4>ML Frameworks</h4>
               <p class="skill-tags">
@@ -194,8 +201,8 @@
             </div>
           </div><!-- End Service Item -->
           
-          <div class="col-lg-4 col-md-6 d-flex">
-            <div class="service-item position-relative">
+          <div class="col-lg-4 col-md-6">
+            <div class="service-item position-relative w-100" data-category="ml">
               <i class="bi bi-lightning-charge"></i>
               <h4>ML Utilities</h4>
               <p class="skill-tags">
@@ -212,8 +219,8 @@
             </div>
           </div><!-- End Service Item -->
           
-          <div class="col-lg-4 col-md-6 d-flex">
-            <div class="service-item position-relative">
+          <div class="col-lg-4 col-md-6">
+            <div class="service-item position-relative w-100" data-category="engineering">
               <i class="bi bi-diagram-3"></i>
               <h4>Frameworks</h4>
               <p class="skill-tags">
@@ -232,8 +239,8 @@
             </div>
           </div><!-- End Service Item -->
           
-          <div class="col-lg-4 col-md-6 d-flex">
-            <div class="service-item position-relative">
+          <div class="col-lg-4 col-md-6">
+            <div class="service-item position-relative w-100" data-category="infrastructure">
               <i class="bi bi-database"></i>
               <h4>Database & Monitoring</h4>
               <p class="skill-tags">
@@ -251,8 +258,8 @@
             </div>
           </div><!-- End Service Item -->
           
-          <div class="col-lg-4 col-md-6 d-flex">
-            <div class="service-item position-relative">
+          <div class="col-lg-4 col-md-6">
+            <div class="service-item position-relative w-100" data-category="infrastructure">
               <i class="bi bi-command"></i>
               <h4>Cloud & Tools</h4>
               <p class="skill-tags">
@@ -325,17 +332,17 @@
         <a href="resume/Shrenik_Jain%20-%20Resume.pdf" download="Shrenik_Jain_Resume.pdf">Download Resume <span class="link-arrow" aria-hidden="true">↓</span></a>
       </div>
       <div class="header-social-links">
-        <a title="𝕏" href="https://x.com/shrenik_jainn" class="twitter" aria-label="X (Twitter)">
-          <img src="assets/img/icons/twitter.svg" alt="" width="40" height="40" aria-hidden="true">
-        </a>
-        <a title="Instagram" href="https://www.instagram.com/shrenik_jainn" class="instagram" aria-label="Instagram">
-            <img src="assets/img/icons/instagram.svg" alt="" width="40" height="40" aria-hidden="true">
-        </a>
         <a title="LinkedIn" href="https://www.linkedin.com/in/shrenik-jain9" class="linkedin" aria-label="LinkedIn">
-            <img src="assets/img/icons/linkedin.svg" alt="" width="40" height="40" aria-hidden="true">
+          <i class="bi bi-linkedin" aria-hidden="true"></i>
         </a>
         <a title="GitHub" href="https://github.com/shrenik-jain" class="github" aria-label="GitHub">
-            <img src="assets/img/icons/github.svg" alt="" width="40" height="40" aria-hidden="true">
+          <i class="bi bi-github" aria-hidden="true"></i>
+        </a>
+        <a title="Instagram" href="https://www.instagram.com/shrenik_jainn" class="instagram" aria-label="Instagram">
+          <i class="bi bi-instagram" aria-hidden="true"></i>
+        </a>
+        <a title="𝕏" href="https://x.com/shrenik_jainn" class="twitter" aria-label="X (Twitter)">
+          <i class="bi bi-twitter-x" aria-hidden="true"></i>
         </a>
       </div>
     </div>
@@ -378,6 +385,7 @@
   <script src="assets/js/command-palette.js"></script>
   <!-- Template Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/project-cards.js"></script>
   <script src="assets/js/hero-waves.js"></script>
 
 </body>

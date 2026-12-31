@@ -1,0 +1,166 @@
+.career {
+  --accent: #94b4ff;
+  --muted: #a4a9b6;
+  --rule: #ffffff1a;
+  --clearance: 118px;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding: 146px 32px 80px;
+  color: #f5f6fb;
+  font-family: var(--font-secondary);
+}
+.career h1 {
+  font: 700 clamp(2rem, 5vw, 3.25rem)/1.15 var(--font-primary);
+  width: fit-content;
+  margin: 0 0 1.1rem;
+  background: linear-gradient(105deg, #7099ff, #b492da 50%, #ea849e);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.career-nav {
+  display: flex;
+  gap: 2.5rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+.career-nav, .career-entry, .career-choice { scroll-margin-top: var(--clearance); }
+.career-nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: 1rem 0;
+  color: var(--muted);
+  font-size: .94rem;
+  font-weight: 500;
+}
+.career-nav span { font-size: .75em; color: #9097ab; }
+.career-nav a:hover, .career-nav a[aria-current] { color: white; }
+.career-nav [aria-current] span { color: var(--accent); }
+.career-nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: linear-gradient(100deg,#799dff,#cd87cb);
+  transform: scaleX(0);
+}
+.career-nav [aria-current]::after { transform: scaleX(1); }
+.career :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#main.career > .career-group { margin: 0; padding: 0; }
+/* Native fragment navigation can run after the tab is rendered on page load. */
+.career.interactive > .career-group { scroll-margin-top: 100vh; }
+.career-entry { display: flow-root; position: relative; padding-left: 30px; }
+.career-entry:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 36px;
+  left: 6px;
+  width: 1px;
+  height: 100%;
+  background: #ffffff29;
+}
+.career-choice {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: 1rem;
+  margin-bottom: .45rem;
+}
+.career-choice, .career-heading { gap: .95rem; }
+.career-choice::before {
+  content: "";
+  position: absolute;
+  top: 32px;
+  left: 2px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #636878;
+  border-radius: 50%;
+  background: #101115;
+}
+.career-choice[aria-expanded=true] {
+  background: linear-gradient(110deg,#151d31,#101117);
+  border-color: #799cff38;
+}
+.career-choice[aria-expanded=true]::before {
+  background: #9abaff;
+  border-color: #abc6ff;
+  box-shadow: 0 0 0 5px #618fff18, 0 0 14px #578eff88;
+}
+.career-choice:hover { background-color: #ffffff0b; }
+.career img { object-fit: contain; border-radius: 50%; flex-shrink: 0; }
+.career-label { display: grid; gap: .18rem; color: #c2c5ce; font-size: .9rem; }
+.career-label strong { justify-self: start; font-size: 1.03rem; line-height: 1.35; color: #f2f3f8; font-weight: 600; }
+@media (forced-colors: active) {
+  .career-label strong { -webkit-text-fill-color: currentColor; }
+}
+.career-date { color: var(--muted); font-size: .815rem; font-variant-numeric: tabular-nums; }
+.career-detail {
+  padding: 1.5rem;
+  font-family: var(--font-default);
+}
+.career-heading, .career-position {
+  display: flex;
+  align-items: center;
+}
+.career-heading .date-range { margin-left: auto; }
+.career-position { justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem; }
+.career-location { color: var(--muted); font: 400 .82rem/1.5 var(--font-secondary); }
+.career-detail ul { margin: 1rem 0 0; }
+.career-detail li + li { margin-top: 1.5rem; }
+@media (min-width: 960px) {
+  .interactive .career-group {
+    display: grid;
+    grid-template-columns: minmax(330px, 39%) 1fr;
+    align-items: start;
+    gap: clamp(2rem,4vw,4rem);
+  }
+  .career-panel { position: sticky; top: var(--clearance); }
+}
+@media (max-width: 959px) {
+  .career { max-width: 740px; --clearance: 174px; }
+  .career-nav { position: sticky; top: 100px; z-index: 3; background: #000; scroll-margin-top: 100px; }
+  .work-page .scroll-top.active { bottom: auto; top: 30px; right: 116px; z-index: 1040; width: 40px; height: 40px; }
+  .work-page.mobile-nav-active .scroll-top { visibility: hidden; }
+  .career-entry { padding-left: 22px; }
+  .career-choice { gap: .7rem; padding: 1rem .75rem; }
+  .career-choice img { width: 34px; height: 34px; }
+  .career-choice::after { content: "+"; margin-left: auto; font-size: 1.2rem; color: var(--accent); }
+  .career-choice[aria-expanded=true]::after { content: "−"; }
+  .career-detail { min-height: 0; padding: 1rem; margin-bottom: 1rem; }
+  .career-heading img, .career-heading h2, .career-heading .date-range, .career-position strong { display: none; }
+  .career-detail .view-website { padding: 0; }
+  .career-position { margin-top: .3rem; }
+  .career-detail ul { padding-left: 1.1rem; }
+  .career-detail li + li { margin-top: 1rem; }
+}
+@media (max-width: 767px) {
+  .work-page .scroll-top.active { top: 16px; right: 100px; }
+  .career-nav { top: 72px; scroll-margin-top: 72px; }
+  .career { --clearance: 132px; padding: 100px 1rem 3rem; }
+  .career h1 { font-size: clamp(1.85rem,8.6vw,2.375rem); margin-bottom: .75rem; }
+  .career-nav { gap: 0; justify-content: space-between; }
+  .career-nav a { gap: .25rem; font-size: clamp(.77rem,3.5vw,.92rem); padding-block: .85rem; }
+  .career-label { font-size: .83rem; }
+  .career-label strong { font-size: .95rem; }
+  .career-date { font-size: .76rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .career-nav a::after { transition: transform .2s ease; }
+  .career-choice { transition: background-color .2s, border-color .2s; }
+  .career-entry.awaiting-reveal:not(:focus-within) { opacity: 0; }
+  .career-entry.revealed {
+    animation: reveal-entry 780ms cubic-bezier(.25,.46,.45,.94) var(--reveal-delay) backwards;
+  }
+  @keyframes reveal-entry {
+    from { opacity: 0; transform: translateY(32px); }
+  }
+  .career-detail { animation: reveal-role .22s ease-out; }
+  @keyframes reveal-role { from { opacity: 0; transform: translateY(5px); } }
+}

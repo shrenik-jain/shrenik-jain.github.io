@@ -22,7 +22,12 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   function mobileNavToogle() {
-    document.querySelector('body').classList.toggle('mobile-nav-active');
+    const open = document.body.classList.toggle('mobile-nav-active');
+    if (!open) {
+      document.querySelectorAll('#navbar .dropdown-active').forEach(menu => {
+        toggleDropdown(menu.previousElementSibling);
+      });
+    }
     mobileNavShow.classList.toggle('d-none');
     mobileNavHide.classList.toggle('d-none');
   }
@@ -50,16 +55,19 @@ document.addEventListener('DOMContentLoaded', () => {
    */
   const navDropdowns = document.querySelectorAll('.navbar .dropdown > a');
 
+  function toggleDropdown(link) {
+    link.classList.toggle('active');
+    link.nextElementSibling.classList.toggle('dropdown-active');
+    const indicator = link.querySelector('.dropdown-indicator');
+    indicator.classList.toggle('bi-chevron-up');
+    indicator.classList.toggle('bi-chevron-down');
+  }
+
   navDropdowns.forEach(el => {
     el.addEventListener('click', function(event) {
       if (document.querySelector('.mobile-nav-active')) {
         event.preventDefault();
-        this.classList.toggle('active');
-        this.nextElementSibling.classList.toggle('dropdown-active');
-
-        let dropDownIndicator = this.querySelector('.dropdown-indicator');
-        dropDownIndicator.classList.toggle('bi-chevron-up');
-        dropDownIndicator.classList.toggle('bi-chevron-down');
+        toggleDropdown(this);
       }
     })
   });
@@ -160,222 +168,4 @@ document.addEventListener('DOMContentLoaded', () => {
     aos_init();
   });
 
-});
-
-document.addEventListener("DOMContentLoaded", function () {
-  const sectionHeaders = document.querySelectorAll('.work-section-header');
-  const sectionContents = document.querySelectorAll('.work-section-content');
-
-  sectionHeaders.forEach((header, index) => {
-    header.addEventListener('click', function () {
-      // Toggle the visibility of the clicked section's content
-      const content = sectionContents[index];
-      content.style.display = (content.style.display === 'none' || content.style.display === '') ? 'block' : 'none';
-
-      // Close all other sections
-      sectionContents.forEach((otherContent, otherIndex) => {
-        if (otherIndex !== index) {
-          otherContent.style.display = 'none';
-        }
-      });
-    });
-  });
-
-  sectionContents.forEach(content => {
-    content.addEventListener('click', function (event) {
-      // Prevent hiding when clicking on the content itself
-      event.stopPropagation();
-    });
-  });
-
-  document.body.addEventListener('click', function (event) {
-    // Close all sections if the user clicks somewhere else on the page
-    if (!event.target.closest('.work-section-header')) {
-      sectionContents.forEach(content => {
-        content.style.display = 'none';
-      });
-    }
-  });
-});
-
-function showJobDetails(section, jobId) {
-  // Remove active class from all items
-  document.querySelectorAll('.timeline-item').forEach(function(item) {
-      item.classList.remove('active');
-  });
-
-  // Add active class to the clicked item
-  const selectedTimelineItem = document.querySelector(`#${section}Timeline .timeline-item:nth-child(${jobId})`);
-  selectedTimelineItem.classList.add('active');
-
-  // Hide all job details
-  document.querySelectorAll('.job-details').forEach(function(detail) {
-    detail.classList.add('d-none');
-  });
-
-  document.querySelectorAll('.education-details').forEach(function(detail) {
-    detail.classList.add('d-none');
-  });
-
-  // Show the selected job details
-  document.getElementById(section + 'Details' + jobId).classList.remove('d-none');
-}
-
-document.getElementById('employmentBtn').addEventListener('click', function () {
-  this.classList.add('active');
-  document.getElementById('consultingBtn').classList.remove('active');
-  document.getElementById('researchBtn').classList.remove('active');
-  document.getElementById('employmentTimeline').classList.remove('d-none');
-  document.getElementById('consultingTimeline').classList.add('d-none');
-  document.getElementById('researchTimeline').classList.add('d-none');
-  showJobDetails('employment', 1); // Show the first employment detail by default
-});
-
-document.getElementById('consultingBtn').addEventListener('click', function () {
-  this.classList.add('active');
-  document.getElementById('employmentBtn').classList.remove('active');
-  document.getElementById('researchBtn').classList.remove('active'); 
-  document.getElementById('employmentTimeline').classList.add('d-none');
-  document.getElementById('consultingTimeline').classList.remove('d-none');
-  document.getElementById('researchTimeline').classList.add('d-none'); 
-  showJobDetails('consulting', 1); // Show the first consulting detail by default
-});
-
-document.getElementById('researchBtn').addEventListener('click', function () {
-  this.classList.add('active');
-  document.getElementById('employmentBtn').classList.remove('active');
-  document.getElementById('consultingBtn').classList.remove('active');
-  document.getElementById('employmentTimeline').classList.add('d-none');
-  document.getElementById('consultingTimeline').classList.add('d-none');
-  document.getElementById('researchTimeline').classList.remove('d-none');
-  showJobDetails('research', 1); // Show the first research detail by default
-});
-
-document.getElementById('employmentBtnmob').addEventListener('click', function () {
-  this.classList.add('active');
-  document.getElementById('consultingBtnmob').classList.remove('active');
-  document.getElementById('researchBtnmob').classList.remove('active');
-  document.getElementById('employmentmob').classList.remove('d-none');
-  document.getElementById('consultingmob').classList.add('d-none');
-  document.getElementById('researchmob').classList.add('d-none');
-  showJobDetails('employment', 1); // Show the first employment detail by default
-});
-
-document.getElementById('consultingBtnmob').addEventListener('click', function () {
-  this.classList.add('active');
-  document.getElementById('employmentBtnmob').classList.remove('active');
-  document.getElementById('researchBtnmob').classList.remove('active');
-  document.getElementById('employmentmob').classList.add('d-none');
-  document.getElementById('consultingmob').classList.remove('d-none');
-  document.getElementById('researchmob').classList.add('d-none');
-  showJobDetails('consulting', 1); // Show the first consulting detail by default
-});
-
-document.getElementById('researchBtnmob').addEventListener('click', function () {
-  this.classList.add('active');
-  document.getElementById('employmentBtnmob').classList.remove('active');
-  document.getElementById('consultingBtnmob').classList.remove('active');
-  document.getElementById('employmentmob').classList.add('d-none');
-  document.getElementById('consultingmob').classList.add('d-none');
-  document.getElementById('researchmob').classList.remove('d-none');
-  showJobDetails('research', 1); // Show the first research detail by default
-});
-
-function showJobDetails(section, jobId) {
-  // Remove active class from all items
-  document.querySelectorAll('.timeline-item').forEach(function(item) {
-      item.classList.remove('active');
-  });
-
-  // Add active class to the clicked item
-  const selectedTimelineItem = document.querySelector(`#${section}Timeline .timeline-item:nth-child(${jobId})`);
-  selectedTimelineItem.classList.add('active');
-
-  // Handle smaller screens
-  if (window.innerWidth <= 768) {
-    // Hide all job details first
-    document.querySelectorAll('.timeline-item .job-details').forEach(function(detail) {
-      detail.style.display = 'none';
-    });
-
-    document.querySelectorAll('.timeline-item .education-details').forEach(function(detail) {
-      detail.style.display = 'none';
-  });
-
-    // Show the selected job details below the selected timeline item
-    const selectedJobDetail = document.getElementById(section + 'Details' + jobId);
-    selectedJobDetail.style.display = 'block';
-  } else {
-    // Handle larger screens
-    document.querySelectorAll('.job-details').forEach(function(detail) {
-      detail.classList.add('d-none');
-    });
-
-    document.querySelectorAll('.education-details').forEach(function(detail) {
-      detail.classList.add('d-none');
-  });
-
-    // Show the selected job details on the right for larger screens
-    document.getElementById(section + 'Details' + jobId).classList.remove('d-none');
-  }
-}
-
-// Event listeners for the buttons
-document.getElementById('employmentBtnmob').addEventListener('click', function () {
-  this.classList.add('active');
-  document.getElementById('consultingBtnmob').classList.remove('active');
-  document.getElementById('researchBtnmob').classList.remove('active');
-  document.getElementById('employmentmob').classList.remove('d-none');
-  document.getElementById('consultingmob').classList.add('d-none');
-  document.getElementById('researchmob').classList.add('d-none');
-  showJobDetails('employment', 1); // Show the first employment detail by default
-});
-
-document.getElementById('consultingBtnmob').addEventListener('click', function () {
-  this.classList.add('active');
-  document.getElementById('employmentBtnmob').classList.remove('active');
-  document.getElementById('researchBtnmob').classList.remove('active');
-  document.getElementById('employmentmob').classList.add('d-none');
-  document.getElementById('consultingmob').classList.remove('d-none');
-  document.getElementById('researchmob').classList.add('d-none');
-  showJobDetails('consulting', 1); // Show the first consulting detail by default
-});
-// Event listeners for the buttons
-document.getElementById('employmentBtn').addEventListener('click', function () {
-  this.classList.add('active');
-  document.getElementById('consultingBtn').classList.remove('active');
-  document.getElementById('researchBtn').classList.remove('active');
-  document.getElementById('employmentTimeline').classList.remove('d-none');
-  document.getElementById('consultingTimeline').classList.add('d-none');
-  document.getElementById('researchTimeline').classList.add('d-none');
-  showJobDetails('employment', 1); // Show the first employment detail by default
-});
-
-document.getElementById('consultingBtn').addEventListener('click', function () {
-  this.classList.add('active');
-  document.getElementById('employmentBtn').classList.remove('active');
-  document.getElementById('researchBtn').classList.remove('active');
-  document.getElementById('employmentTimeline').classList.add('d-none');
-  document.getElementById('consultingTimeline').classList.remove('d-none');
-  document.getElementById('researchTimeline').classList.add('d-none');
-  showJobDetails('consulting', 1); // Show the first consulting detail by default
-});
-
-document.getElementById('researchBtn').addEventListener('click', function () {
-  this.classList.add('active');
-  document.getElementById('employmentBtn').classList.remove('active');
-  document.getElementById('consultingBtn').classList.remove('active');
-  document.getElementById('employmentTimeline').classList.add('d-none');
-  document.getElementById('consultingTimeline').classList.add('d-none');
-  document.getElementById('researchTimeline').classList.remove('d-none');
-  showJobDetails('research', 1); // Show the first research detail by default
-});
-
-// Ensure the details are shown on load based on screen size
-window.addEventListener('load', function () {
-  if (window.innerWidth <= 768) {
-    showJobDetails('employment', 1);
-  } else {
-    showJobDetails('employment', 1);
-  }
 });

@@ -1,11 +1,11 @@
 /**
- * Projects page: category filter chips.
+ * Projects and Skills: category filter chips.
  * Cards opt into categories via data-category="vision llm research" (space-separated).
  */
 (function () {
   "use strict";
 
-  var gallery = document.querySelector(".projects-page-gallery");
+  var gallery = document.querySelector(".projects-page-gallery, .skills-gallery");
   if (!gallery) {
     return;
   }
@@ -22,10 +22,11 @@
       return;
     }
     var chips = Array.prototype.slice.call(bar.querySelectorAll("[data-filter]"));
-    var cells = Array.prototype.slice.call(gallery.querySelectorAll("article.project-card[data-category]")).map(function (card) {
+    var cells = Array.prototype.slice.call(gallery.querySelectorAll("[data-category]")).map(function (card) {
       return { card: card, cell: card.parentElement, tags: card.getAttribute("data-category").split(/\s+/) };
     });
 
+    var noun = gallery.matches(".skills-gallery") ? "skill group" : "project";
     var status = document.createElement("p");
     status.className = "visually-hidden";
     status.setAttribute("role", "status");
@@ -48,7 +49,7 @@
         chip.classList.toggle("is-active", on);
         chip.setAttribute("aria-pressed", on ? "true" : "false");
       });
-      status.textContent = "Showing " + shown + " project" + (shown === 1 ? "" : "s");
+      status.textContent = "Showing " + shown + " " + noun + (shown === 1 ? "" : "s");
     }
 
     function animateTo(filter) {

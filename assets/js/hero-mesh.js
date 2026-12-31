@@ -33,7 +33,7 @@
   var SPARKLE_WAVE_T = 0.00205;
   var SPARKLE_WAVE_PH = 2.1;
   var SPARKLE_TAU = Math.PI * 2;
-  var MAX_SPARKLES = 6;
+  var compact = false;
 
   var cx = 0;
   var cy = 0;
@@ -66,7 +66,7 @@
       cells[m] = cells[t];
       cells[t] = tmp;
     }
-    count = Math.min(MAX_SPARKLES, cells.length);
+    count = Math.min(compact ? 3 : 6, cells.length);
     for (m = 0; m < count; m++) {
       var ph = Math.random() * SPARKLE_TAU;
       sparkles.push({
@@ -186,7 +186,7 @@
     var maxR = 240;
     var falloff = Math.max(0, 1 - d / maxR);
     falloff *= falloff;
-    var push = 26 * falloff;
+    var push = (compact ? 14 : 26) * falloff;
     var x = bx + (dx / d) * push;
     var y = by + (dy / d) * push;
 
@@ -204,7 +204,8 @@
 
   function resize() {
     var rect = container.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    compact = rect.width < 768;
+    dpr = Math.min(window.devicePixelRatio || 1, compact ? 1.5 : 2);
     w = Math.max(1, Math.floor(rect.width));
     h = Math.max(1, Math.floor(rect.height));
     canvas.width = Math.floor(w * dpr);
@@ -289,46 +290,39 @@
     ctx.fillStyle = "#000000";
     ctx.fillRect(0, 0, w, h);
 
-    ctx.strokeStyle = "rgba(84, 129, 237, 0.19)";
+    ctx.strokeStyle = compact ? "rgba(84, 129, 237, 0.13)" : "rgba(84, 129, 237, 0.19)";
     ctx.lineWidth = 0.95;
     ctx.lineCap = "round";
     ctx.beginPath();
 
-    var i;
-    var j;
-    var a;
-    var b;
-    var c;
-    var d;
+    var points = [];
 
-    for (j = 0; j < rows; j++) {
-      for (i = 0; i < cols; i++) {
-        a = vertex(i, j);
-        if (i < cols - 1) {
-          b = vertex(i + 1, j);
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
+    // Each node is shared by the line segments, dots and glints.
+    for (var j = 0; j < rows; j++) {
+      for (var i = 0; i < cols; i++) {
+        var point = vertex(i, j);
+        var index = points.length;
+        if (i > 0) {
+          ctx.moveTo(points[index - 1].x, points[index - 1].y);
+          ctx.lineTo(point.x, point.y);
         }
-        if (j < rows - 1) {
-          c = vertex(i, j + 1);
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(c.x, c.y);
+        if (j > 0) {
+          ctx.moveTo(points[index - cols].x, points[index - cols].y);
+          ctx.lineTo(point.x, point.y);
         }
+        points.push(point);
       }
     }
     ctx.stroke();
 
     ctx.fillStyle = "rgba(200, 215, 255, 0.12)";
-    for (j = 0; j < rows; j++) {
-      for (i = 0; i < cols; i++) {
-        d = vertex(i, j);
-        ctx.fillRect(d.x - 0.65, d.y - 0.65, 1.3, 1.3);
-      }
+    for (var n = 0; n < points.length; n++) {
+      ctx.fillRect(points[n].x - 0.65, points[n].y - 0.65, 1.3, 1.3);
     }
 
     if (!reduced) {
       drawRippleRings();
-      drawSparkles();
+      drawSparkles(points);
     }
 
     var g = ctx.createRadialGradient(w * 0.5, h * 0.45, 0, w * 0.5, h * 0.45, Math.max(w, h) * 0.75);
@@ -339,7 +333,7 @@
     ctx.fillRect(0, 0, w, h);
   }
 
-  function drawSparkles() {
+  function drawSparkles(points) {
     var k;
     var p;
     var pulse;
@@ -353,7 +347,7 @@
     ctx.globalCompositeOperation = "lighter";
 
     for (k = 0; k < sparkles.length; k++) {
-      p = vertex(sparkles[k].i, sparkles[k].j);
+      p = points[sparkles[k].j * cols + sparkles[k].i];
       t = time * SPARKLE_WAVE_T + sparkles[k].phase * SPARKLE_WAVE_PH;
       pulse = 0.42 + 0.58 * (0.5 + 0.5 * Math.sin(t));
       shine = pulse * pulse * 0.85;
@@ -407,20 +401,26 @@
     ctx.globalCompositeOperation = "source-over";
   }
 
-  function step() {
-    if (!w || !h) {
-      return;
-    }
-    time += reduced ? 0 : 12;
+  var frameId;
+  var lastFrame;
+
+  function step(now) {
+    frameId = requestAnimationFrame(step);
+    var elapsed = lastFrame == null ? 1000 / 60 : now - lastFrame;
+    if (compact && lastFrame != null && elapsed < 32) return;
+    lastFrame = now;
+    // Keep the original motion speed across different refresh rates.
+    time += Math.min(elapsed, 50) * 0.72;
     smoothPointer();
-    if (!reduced) {
-      pruneRipples();
-      relocateSparklesOnShineCycle();
-    }
+    pruneRipples();
+    relocateSparklesOnShineCycle();
     drawFrame();
-    if (!reduced) {
-      requestAnimationFrame(step);
-    }
+  }
+
+  function updatePlayback() {
+    cancelAnimationFrame(frameId);
+    lastFrame = null;
+    if (!document.hidden) frameId = requestAnimationFrame(step);
   }
 
   function onPointer(ev) {
@@ -493,5 +493,6 @@
   }
   window.addEventListener("resize", resize, { passive: true });
   resize();
-  requestAnimationFrame(step);
+  document.addEventListener("visibilitychange", updatePlayback);
+  updatePlayback();
 })();
