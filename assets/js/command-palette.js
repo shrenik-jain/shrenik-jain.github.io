@@ -38,6 +38,7 @@
         { label: "Work Experience", icon: "bi-briefcase", run: go("work.html"), keywords: "jobs employment research consulting" },
         { label: "Education", icon: "bi-mortarboard", run: go("academics.html#education"), keywords: "academics university" },
         { label: "Certifications", icon: "bi-patch-check", run: go("academics.html#certifications"), keywords: "academics courses" },
+        { label: "Beyond Work", icon: "bi-globe2", run: go("beyond-work.html"), keywords: "travel photography map India United States" },
         { label: "Testaments", icon: "bi-chat-quote", run: go("testaments.html"), keywords: "testimonials recommendations" },
         { label: "Contact", icon: "bi-envelope-paper", run: go("contact.html") },
         { label: "Unwind", icon: "bi-stars", run: go("gravity.html"), keywords: "gravity wormhole orbit easter egg playground" }
@@ -343,7 +344,7 @@
   }
 
   document.addEventListener("keydown", function (e) {
-    if (document.querySelector(".booking[open]")) return;
+    if (document.querySelector(".booking[open], .travel-viewer[open]")) return;
     if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k") {
       e.preventDefault();
       if (dialog && dialog.open) {
