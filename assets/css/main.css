@@ -3405,42 +3405,30 @@ body.page-projects-thumbs-img .projects-page-gallery .project-card:hover .projec
   outline: 2px solid var(--Gradient, var(--color-outline));
 }
 
-/* Unwind — gravity playground link */
-.hero .unwind-wrap {
-  margin: 28px 0 0;
-  line-height: 1;
-}
-.hero .unwind-wrap .unwind-link {
-  display: inline-grid;
-  min-width: 44px;
-  min-height: 44px;
-  justify-items: center;
-  text-decoration: none;
-  border-radius: .5rem;
-}
-.unwind-link svg {
+/* Secondary navigation below the social icons */
+.footer .personal-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .75rem;
+  margin-top: .75rem;
   color: #a4a9b6;
+  font-size: .875rem;
+}
+.footer .personal-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
   transition: color .25s ease;
 }
-.unwind-trace { animation: trace-loop 7s linear infinite; }
-@keyframes trace-loop {
-  to { stroke-dashoffset: -100; }
+.footer .personal-links a:is(:hover, :focus-visible, [aria-current]) {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
-.unwind-hint {
-  font-size: .6rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: #cbd6fa;
-  opacity: 0;
-  transition: opacity .25s ease;
-}
-.unwind-link:is(:hover, :focus-visible) .unwind-hint { opacity: 1; }
-.unwind-link:is(:hover, :focus-visible) svg { color: #fff; }
-
 @media (prefers-reduced-motion: reduce) {
-  .unwind-trace { animation: none; display: none; }
-  .unwind-link svg,
-  .unwind-hint,
+  .footer .personal-links a,
   .page-header .cta-btn::before,
   .hero .btn-get-started::before,
   .contact .php-email-form button[type=submit]::before,
@@ -3564,7 +3552,7 @@ body.page-projects-thumbs-img .projects-page-gallery .project-card:hover .projec
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  padding-top: 1.5rem;
+  margin-top: 1.25rem;
 }
 
 .footer .header-social-links a {

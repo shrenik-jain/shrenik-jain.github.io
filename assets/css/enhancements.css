@@ -405,7 +405,7 @@ html.cmdk-open {
 .contact-actions, .resume-links {
   flex-wrap: wrap;
   gap: .6rem;
-  margin-top: .9rem;
+  margin-top: .75rem;
   font: 500 .8125rem var(--font-secondary);
 }
 .email-actions, .schedule-time {
@@ -576,7 +576,6 @@ html.cmdk-open {
     line-height: 1.6;
     margin-bottom: 32px;
   }
-  .unwind-hint { opacity: .68; }
 
   .footer, body.page-home .footer {
     padding-inline: 0;
