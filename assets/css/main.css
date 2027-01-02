@@ -24,19 +24,11 @@
   --color-default: #fafafa;
   --color-primary: #ef6603;
   --color-secondary: #161718;
+  --color-off-white: #F1F3F7;
   --color-outline: #5481ED;
-  /* Buttons / scroll-top only — multi-stop rose → blue (darkened ~1 step for richer contrast on black) */
-  --gradient-cta-premium: linear-gradient(
-    122deg,
-    #c47a88 0%,
-    #b9758e 13%,
-    #a56c9c 28%,
-    #8f74af 45%,
-    #7678c4 62%,
-    #5f7ed0 80%,
-    #4d74d8 94%,
-    #3f6bc8 100%
-  );
+  --gradient-cta-premium:
+    radial-gradient(ellipse 60% 110% at 18% 0%, #a3cdff30, transparent 85%),
+    linear-gradient(112deg, #275cb1, #4055b6 40%, #574ca9 73%, #714a98);
 }
 
 /* Smooth scroll behavior */
@@ -878,26 +870,34 @@ h5.company-name {
   text-wrap: balance;
 }
 
-.page-header .cta-btn {
-  font-family: var(--font-secondary);
-  font-weight: 600;
-  font-size: 14px;
+/* Primary actions share one finish across the home and contact pages. */
+:is(.page-header .cta-btn, .hero .btn-get-started, .contact .php-email-form button[type=submit]) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-block;
   padding: 14px 30px;
+  border: 0;
   border-radius: 12px;
+  font-family: var(--font-secondary), system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
   letter-spacing: 1px;
-  border: none;
-  outline: 2px solid transparent;
+  color: #fff;
   background: var(--gradient-cta-premium);
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  box-shadow:
-    0 3px 14px rgba(100, 115, 200, 0.22),
-    0 8px 28px rgba(0, 0, 0, 0.18);
+  background-size: 120% 100%;
+  background-position: 20% center;
+  --cta-edge: inset 0 1px 0 #ffffff47, inset 0 0 0 1px #ffffff1c;
+  box-shadow: var(--cta-edge), 0 5px 18px #354ab435;
+  cursor: pointer;
 }
 
-.page-header .cta-btn::before {
+.hero .btn-get-started {
+  font-family: var(--font-header), system-ui, sans-serif;
+  text-transform: capitalize;
+}
+
+:is(.page-header .cta-btn, .hero .btn-get-started, .contact .php-email-form button[type=submit])::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -905,31 +905,36 @@ h5.company-name {
   background: #fff;
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: 0;
 }
 
-.page-header .cta-btn .btn-cta-text {
+.btn-cta-text {
   position: relative;
-  z-index: 1;
   color: #fff;
-  transition: color 0.3s ease 0.12s;
 }
 
-.page-header .cta-btn:hover::before,
-.page-header .cta-btn:focus-visible::before {
+:is(.page-header .cta-btn, .hero .btn-get-started, .contact .php-email-form button[type=submit]):is(:hover, :focus-visible)::before {
   transform: scaleX(1);
 }
 
-.page-header .cta-btn:hover .btn-cta-text,
-.page-header .cta-btn:focus-visible .btn-cta-text {
-  color: #333333;
-  transition-delay: 0.18s;
+:is(.page-header .cta-btn, .hero .btn-get-started, .contact .php-email-form button[type=submit]):is(:hover, :focus-visible) .btn-cta-text {
+  color: #333;
 }
 
-.page-header .cta-btn:hover,
-.page-header .cta-btn:focus-visible {
-  outline: 2px solid var(--Gradient, var(--color-outline));
+:is(.page-header .cta-btn, .hero .btn-get-started, .contact .php-email-form button[type=submit]):hover {
+  outline: 2px solid var(--color-outline);
+}
+
+:is(.page-header .cta-btn, .hero .btn-get-started, .contact .php-email-form button[type=submit]):focus-visible {
+  outline: 2px solid #b6ceff;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.page-header .cta-btn, .hero .btn-get-started, .contact .php-email-form button[type=submit])::before {
+    transition: transform .45s cubic-bezier(.4, 0, .2, 1);
+  }
+  .btn-cta-text { transition: color .3s ease .12s; }
+  :is(.page-header .cta-btn, .hero .btn-get-started, .contact .php-email-form button[type=submit]):is(:hover, :focus-visible) .btn-cta-text { transition-delay: .18s; }
 }
 
 /* Consistent spacing for Skills, Projects, Testaments and Contact. */
@@ -1119,7 +1124,7 @@ h5.company-name {
   width: 50.5%;
   background: linear-gradient(180deg, #0a0a0c 0%, #050506 100%);
   z-index: 2;
-  transition: transform 0.48s cubic-bezier(0.76, 0, 0.24, 1);
+  transition: transform 0.3s cubic-bezier(0.76, 0, 0.24, 1);
   will-change: transform;
 }
 
@@ -1150,7 +1155,7 @@ h5.company-name {
   align-items: center;
   gap: 1.15rem;
   padding: 0 1.5rem;
-  animation: preloader-content-in 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: preloader-content-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 #preloader .preloader-mark {
@@ -1253,7 +1258,7 @@ h5.company-name {
 }
 
 #preloader.loaded .preloader-content {
-  animation: preloader-content-out 0.38s cubic-bezier(0.55, 0, 0.85, 0.36) forwards;
+  animation: preloader-content-out 0.23s cubic-bezier(0.55, 0, 0.85, 0.36) forwards;
 }
 
 #preloader.loaded .preloader-glow {
@@ -2042,12 +2047,12 @@ h5.company-name {
 .testament-item__icon, .testament-item h3 {
   display: block;
   width: fit-content;
-  background: linear-gradient(105deg, #7099ff, #b492da 50%, #ea849e);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 
 .testament-item__icon {
+  background: linear-gradient(105deg, #7099ff, #b492da 50%, #ea849e);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   font: bold 4rem/1 Georgia, serif;
   height: 2.25rem;
   margin-bottom: .75rem;
@@ -2098,6 +2103,7 @@ h5.company-name {
 }
 
 .testament-item h3 {
+  color: var(--color-off-white);
   margin: 0 0 .25rem;
   font: 600 1.06rem/1.3 var(--font-primary), system-ui, sans-serif;
 }
@@ -2132,7 +2138,7 @@ h5.company-name {
 }
 
 @media (forced-colors: active) {
-  .testament-item h3, .testament-item__icon { -webkit-text-fill-color: currentColor; }
+  .testament-item__icon { -webkit-text-fill-color: currentColor; }
 }
 
 /*--------------------------------------------------------------
@@ -2242,39 +2248,6 @@ h5.company-name {
 /*--------------------------------------------------------------
 # Projects page — card grid
 --------------------------------------------------------------*/
-/*
- * Thumbnail mode — projects.html only:
- *   Default (no body class)     → abstract FN-style; <img.project-card__thumb> stays in DOM but hidden
- *   body.page-projects-thumbs-img → raster thumbnails; monograms + CSS paint off
- */
-body:not(.page-projects-thumbs-img) .projects-page-gallery .project-card__thumb {
-  display: none !important;
-}
-
-body.page-projects-thumbs-img .projects-page-gallery .project-card__thumb {
-  position: relative;
-  z-index: 1;
-}
-
-body.page-projects-thumbs-img .projects-page-gallery .project-card__figure {
-  display: none !important;
-}
-
-body.page-projects-thumbs-img .projects-page-gallery .project-card__media.project-card__visual,
-body.page-projects-thumbs-img .projects-page-gallery .project-card:hover .project-card__media[class*="project-card__visual--"] {
-  background-image: none !important;
-  background-color: #1a1c1d !important;
-}
-
-body.page-projects-thumbs-img .projects-page-gallery .project-card__media.project-card__visual::before,
-body.page-projects-thumbs-img .projects-page-gallery .project-card__media.project-card__visual::after {
-  display: none !important;
-}
-
-body.page-projects-thumbs-img .projects-page-gallery .project-card:hover .project-card__media.project-card__visual {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
 .projects-page-gallery.gallery {
   margin-left: auto;
   margin-right: auto;
@@ -2317,293 +2290,95 @@ body.page-projects-thumbs-img .projects-page-gallery .project-card:hover .projec
   background: #1a1c1d;
 }
 
-.project-card__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  vertical-align: middle;
-  transition: transform 0.4s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .project-card:hover .project-card__media img {
-    transform: scale(1.06);
-  }
-}
-
-/*
- * CSS-only thumbnails: .project-card__visual + .project-card__visual--1…6 (no images).
- * All variants share the same “FN Operators” look (plum lines + mauve lift).
- * Fallback without .project-card__visual matches the same palette.
- */
 .project-card__media.project-card__visual {
+  --tint: 108 149 255;
+  background: radial-gradient(ellipse 95% 200px at 10% 0, rgb(var(--tint) / .12), transparent), #101115;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
   transition: box-shadow 0.45s ease;
-}
-
-.project-card__media:not(:has(> img)),
-.project-card__media.project-card__media--placeholder {
-  background-color: #0d1016;
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 7px,
-      rgba(165, 113, 189, 0.055) 7px,
-      rgba(165, 113, 189, 0.055) 8px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent,
-      transparent 20px,
-      rgba(255, 255, 255, 0.016) 20px,
-      rgba(255, 255, 255, 0.016) 21px
-    ),
-    radial-gradient(ellipse 85% 60% at 50% 100%, rgba(196, 106, 144, 0.1) 0%, transparent 50%),
-    linear-gradient(165deg, #171c25 0%, #0c0f14 100%);
-}
-
-.project-card__media:not(:has(> img)):not(.project-card__visual)::before,
-.project-card__media.project-card__media--placeholder::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.52;
-  background-image:
-    repeating-linear-gradient(
-      -16deg,
-      transparent 0,
-      transparent 26px,
-      rgba(255, 255, 255, 0.019) 26px,
-      rgba(255, 255, 255, 0.019) 27px
-    ),
-    repeating-linear-gradient(
-      104deg,
-      transparent 0,
-      transparent 26px,
-      rgba(255, 255, 255, 0.012) 26px,
-      rgba(255, 255, 255, 0.012) 27px
-    );
-}
-
-.project-card__media:not(:has(> img)):not(.project-card__visual)::after,
-.project-card__media.project-card__media--placeholder::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    118deg,
-    transparent 0%,
-    transparent 36%,
-    rgba(255, 255, 255, 0.04) 49%,
-    transparent 62%,
-    transparent 100%
-  );
-  mix-blend-mode: soft-light;
-}
-
-/* All thumbnails: same “FN Operators” treatment — plum lines + mauve lift */
-.project-card__media.project-card__visual--1,
-.project-card__media.project-card__visual--2,
-.project-card__media.project-card__visual--3,
-.project-card__media.project-card__visual--4,
-.project-card__media.project-card__visual--5,
-.project-card__media.project-card__visual--6 {
-  background-color: #0d1016;
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 7px,
-      rgba(165, 113, 189, 0.055) 7px,
-      rgba(165, 113, 189, 0.055) 8px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent,
-      transparent 20px,
-      rgba(255, 255, 255, 0.016) 20px,
-      rgba(255, 255, 255, 0.016) 21px
-    ),
-    radial-gradient(ellipse 85% 60% at 50% 100%, rgba(196, 106, 144, 0.1) 0%, transparent 50%),
-    linear-gradient(165deg, #171c25 0%, #0c0f14 100%);
 }
 
 .project-card__media.project-card__visual::before {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: 0;
+  top: -120px;
+  right: -76px;
+  width: 300px;
+  height: 245px;
+  transform: rotate(-30deg);
+  background: repeating-radial-gradient(ellipse 50% 32%, transparent 0 9px, rgb(var(--tint) / .15) 10px, transparent 11px);
+  mask-image: linear-gradient(to top right, transparent 25%, black 85%);
   pointer-events: none;
-  opacity: 0.4;
-  transition: opacity 0.45s ease;
-  background-image: none;
 }
 
-.project-card__media.project-card__visual::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    118deg,
-    transparent 0%,
-    transparent 36%,
-    rgba(255, 255, 255, 0.04) 49%,
-    transparent 62%,
-    transparent 100%
-  );
-  mix-blend-mode: soft-light;
-  transition: opacity 0.45s ease;
-  opacity: 1;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .project-card:hover .project-card__media.project-card__visual {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.1),
-      inset 0 0 72px rgba(255, 255, 255, 0.03);
-  }
-
-  .project-card:hover .project-card__media.project-card__visual::before {
-    opacity: 0.68;
-  }
-
-  .project-card:hover .project-card__media.project-card__visual--1,
-  .project-card:hover .project-card__media.project-card__visual--2,
-  .project-card:hover .project-card__media.project-card__visual--3,
-  .project-card:hover .project-card__media.project-card__visual--4,
-  .project-card:hover .project-card__media.project-card__visual--5,
-  .project-card:hover .project-card__media.project-card__visual--6 {
-    background-image:
-      repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 7px,
-        rgba(165, 113, 189, 0.08) 7px,
-        rgba(165, 113, 189, 0.08) 8px
-      ),
-      repeating-linear-gradient(
-        90deg,
-        transparent,
-        transparent 20px,
-        rgba(255, 255, 255, 0.022) 20px,
-        rgba(255, 255, 255, 0.022) 21px
-      ),
-      radial-gradient(ellipse 85% 60% at 50% 100%, rgba(196, 106, 144, 0.13) 0%, transparent 50%),
-      linear-gradient(165deg, #1a202a 0%, #10151c 100%);
-  }
-}
-
-/* Monogram + label + index: gives the abstract thumb a clear focal point (under hover overlay) */
 .project-card__figure {
   position: absolute;
   inset: 0;
-  z-index: 1;
-  pointer-events: none;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  padding: 0.65rem 1rem;
-  text-align: center;
+  gap: .45rem;
+  color: #95b9ff;
+  pointer-events: none;
 }
 
 .project-card__glyph {
-  font-family: var(--font-primary), system-ui, sans-serif;
-  font-size: clamp(1.65rem, 5vw, 2.45rem);
-  font-weight: 300;
-  letter-spacing: 0.26em;
-  text-indent: 0.26em;
-  line-height: 1;
-  color: rgba(255, 255, 255, 0.48);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
-  transition: color 0.35s ease;
+  font: 300 clamp(1.4rem, 3.8vw, 2rem)/1 var(--font-primary), system-ui, sans-serif;
+  letter-spacing: .26em;
+  text-indent: .26em;
 }
 
 .project-card__micro {
-  font-family: var(--font-secondary), system-ui, sans-serif;
-  font-size: 0.58rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
+  font: 500 .625rem/1.25 var(--font-secondary), system-ui, sans-serif;
+  letter-spacing: .18em;
+  text-indent: .18em;
   text-transform: uppercase;
-  color: rgba(200, 130, 175, 0.83);
-  line-height: 1.25;
-  max-width: 14em;
-}
-
-.projects-page-gallery .project-card__glyph {
-  font-size: clamp(1.4rem, 3.8vw, 2rem);
-}
-
-.projects-page-gallery .project-card__micro {
-  font-size: 0.625rem;
-  letter-spacing: 0.18em;
-}
-
-.project-card__overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(7, 8, 10, 0.55);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .project-card:hover .project-card__overlay {
-    opacity: 1;
-  }
-}
-
-.project-card__link:focus-visible .project-card__overlay {
-  opacity: 1;
 }
 
 .project-card__cta {
-  color: #fff;
-  font-family: var(--font-secondary), system-ui, sans-serif;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: #ffffff14;
-  border: 1px solid #ffffff24;
-  font-size: .8rem;
-  font-weight: 600;
-  display: inline-flex;
+  position: absolute;
+  z-index: 2;
+  top: clamp(.55rem, 1vw, .85rem);
+  right: 1rem;
+  display: flex;
   align-items: center;
-  gap: 0.45rem;
+  color: #c4d6fb;
+  font: 500 .78rem/1.3 var(--font-secondary), sans-serif;
 }
 
-.project-card__cta .bi-github {
-  font-size: 1rem;
+.project-card__cta span {
+  overflow: hidden;
+  margin-left: .4rem;
+}
+
+.project-card__cta .bi-github { font-size: 1rem; }
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card__cta span {
+    max-width: 4rem;
+    transition: max-width .25s ease, opacity .2s ease, margin .25s ease;
+  }
+  .project-card__link:not(:hover, :focus-visible) .project-card__cta span {
+    max-width: 0;
+    margin-left: 0;
+    opacity: 0;
+  }
+}
+
+.project-card__link:is(:hover, :focus-visible) .project-card__figure {
+  color: #c1daff;
+  filter: drop-shadow(0 0 6px #639aff55);
+}
+.project-card__link:is(:hover, :focus-visible) .project-card__cta { color: #fff; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-card__figure { transition: transform .32s ease, color .25s ease, filter .25s ease; }
+  .project-card__link:is(:hover, :focus-visible) .project-card__figure { transform: scale(1.06); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-card,
-  .project-card__media img,
-  .project-card__overlay {
-    transition-duration: 0.01ms !important;
-  }
-
-  .project-card:hover {
-    transform: none;
-  }
-
-  .project-card:hover .project-card__media img {
-    transform: none;
-  }
+  .project-card, .project-card__cta span { transition: none; }
+  .project-card:hover { transform: none; }
 }
 
 .project-card__body {
@@ -2617,19 +2392,9 @@ body.page-projects-thumbs-img .projects-page-gallery .project-card:hover .projec
 
 .project-card__title {
   margin: 0;
-  color: #8fabfa;
+  color: var(--color-off-white);
   font: 600 1.06rem/1.35 var(--font-primary), system-ui, sans-serif;
   letter-spacing: -0.02em;
-}
-
-.project-card__title > :first-child {
-  background: linear-gradient(92deg, #f4f7ff, #b4c9ff 24%, #8fabfa 46%, #5581ed);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-@media (forced-colors: active) {
-  .project-card__title > :first-child { -webkit-text-fill-color: currentColor; }
 }
 
 .projects-page-gallery .tech-stack {
@@ -3184,63 +2949,6 @@ body.page-projects-thumbs-img .projects-page-gallery .project-card:hover .projec
   resize: vertical;
 }
 
-/* Match .page-header .cta-btn — white fill sweeps in from the left on hover */
-.contact .php-email-form button[type=submit] {
-  font-family: var(--font-secondary);
-  font-weight: 600;
-  font-size: 14px;
-  display: inline-block;
-  padding: 14px 30px;
-  border-radius: 12px;
-  letter-spacing: 1px;
-  border: none;
-  outline: 2px solid transparent;
-  background: var(--gradient-cta-premium);
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  cursor: pointer;
-  box-shadow:
-    0 3px 14px rgba(100, 115, 200, 0.24),
-    0 8px 26px rgba(0, 0, 0, 0.2);
-}
-
-.contact .php-email-form button[type=submit]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: #fff;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: 0;
-}
-
-.contact .php-email-form button[type=submit] .btn-cta-text {
-  position: relative;
-  z-index: 1;
-  color: #fff;
-  transition: color 0.3s ease 0.12s;
-}
-
-.contact .php-email-form button[type=submit]:hover::before,
-.contact .php-email-form button[type=submit]:focus-visible::before {
-  transform: scaleX(1);
-}
-
-.contact .php-email-form button[type=submit]:hover .btn-cta-text,
-.contact .php-email-form button[type=submit]:focus-visible .btn-cta-text {
-  color: #333333;
-  transition-delay: 0.18s;
-}
-
-.contact .php-email-form button[type=submit]:hover,
-.contact .php-email-form button[type=submit]:focus-visible {
-  outline: 2px solid var(--Gradient, var(--color-outline));
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
-}
-
 .contact .php-email-form :-ms-input-placeholder {
   color: rgba(232, 236, 248, 0.45);
   font-family: var(--font-secondary);
@@ -3262,8 +2970,8 @@ body.page-projects-thumbs-img .projects-page-gallery .project-card:hover .projec
   }
 }
 
-.personal-info a{
-  color: #5581ED;
+.personal-info a {
+  color: var(--color-off-white);
   font-family: var(--font-secondary);
   font-size: 14px;
   text-decoration: none;
@@ -3349,62 +3057,6 @@ body.page-projects-thumbs-img .projects-page-gallery .project-card:hover .projec
   .hero h1, .hero .hero-rotator__word, .hero-bio .apple-link { -webkit-text-fill-color: currentColor; }
 }
 
-.hero .btn-get-started {
-  font-family: var(--font-header);
-  font-weight: 600;
-  font-size: 14px;
-  display: inline-block;
-  padding: 14px 30px;
-  border-radius: 12px;
-  letter-spacing: 1px;
-  text-transform: capitalize;
-  background: var(--gradient-cta-premium);
-  font-weight: 600;
-  border: none;
-  outline: 2px solid transparent;
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  box-shadow:
-    0 3px 14px rgba(100, 115, 200, 0.22),
-    0 8px 28px rgba(0, 0, 0, 0.18);
-}
-
-.hero .btn-get-started::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: #fff;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: 0;
-}
-
-.hero .btn-get-started .btn-cta-text {
-  position: relative;
-  z-index: 1;
-  color: #fff;
-  transition: color 0.3s ease 0.12s;
-}
-
-.hero .btn-get-started:hover::before,
-.hero .btn-get-started:focus-visible::before {
-  transform: scaleX(1);
-}
-
-.hero .btn-get-started:hover .btn-cta-text,
-.hero .btn-get-started:focus-visible .btn-cta-text {
-  color: #333333;
-  transition-delay: 0.18s;
-}
-
-.hero .btn-get-started:hover,
-.hero .btn-get-started:focus-visible {
-  outline: 2px solid var(--Gradient, var(--color-outline));
-}
-
 /* Secondary navigation below the social icons */
 .footer .personal-links {
   display: flex;
@@ -3429,16 +3081,10 @@ body.page-projects-thumbs-img .projects-page-gallery .project-card:hover .projec
 }
 @media (prefers-reduced-motion: reduce) {
   .footer .personal-links a,
-  .page-header .cta-btn::before,
-  .hero .btn-get-started::before,
-  .contact .php-email-form button[type=submit]::before,
   .scroll-top::before {
     transition: none;
   }
 
-  .page-header .cta-btn .btn-cta-text,
-  .hero .btn-get-started .btn-cta-text,
-  .contact .php-email-form button[type=submit] .btn-cta-text,
   .scroll-top__chevron {
     transition: none;
   }

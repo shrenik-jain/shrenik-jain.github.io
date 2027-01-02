@@ -23,8 +23,8 @@
     typeof window.matchMedia === "function" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var minShowMs = reduced ? 0 : 480;
-  var exitMs = reduced ? 80 : 580;
+  var minShowMs = reduced ? 0 : 250;
+  var exitMs = reduced ? 80 : 350;
   var startedAt = window.__preloaderStart || performance.now();
   var finished = false;
 

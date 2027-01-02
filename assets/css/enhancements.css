@@ -408,6 +408,9 @@ html.cmdk-open {
   margin-top: .75rem;
   font: 500 .8125rem var(--font-secondary);
 }
+.email-actions, .schedule-time, .resume-links a {
+  width: 140px;
+}
 .email-actions, .schedule-time {
   position: relative;
   border: 1px solid #ffffff30;
@@ -430,6 +433,7 @@ html.cmdk-open {
   line-height: 1;
   vertical-align: .08em;
 }
+.email-actions a { flex: 1; }
 .contact-actions .schedule-time { min-height: 36px; }
 .contact-actions a span, .copy-email, .resume-links a {
   color: #b5caf2;
@@ -459,18 +463,87 @@ html.cmdk-open {
   transition: opacity .18s;
 }
 .copy-status:empty { opacity: 0; }
-.resume-links { font-size: .85rem; gap: 1.25rem; }
-.resume-links a { padding-block: .5rem; }
+.resume-links { font-size: .85rem; }
+.resume-links a {
+  padding-block: .5rem;
+  text-align: center;
+  justify-content: center;
+  text-decoration: underline 1px transparent;
+  text-underline-offset: .45em;
+}
+.resume-links a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+  text-underline-offset: .25em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .resume-links a {
+    transition: text-decoration-color .2s ease, text-underline-offset .2s ease;
+  }
+}
 .footer .container > p.contact-invite {
   padding-top: 0;
   margin-block: .25rem 1.25rem;
   line-height: 1.55;
   text-wrap: balance;
 }
+
+@media (min-width: 850px) {
+  .footer { padding-block: 3rem 1.625rem; }
+  .footer .container {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "heading  actions"
+      "invite   resume"
+      "divider  divider"
+      "personal social";
+    align-items: center;
+    column-gap: 2rem;
+    max-width: 1040px;
+  }
+  .footer .copyright {
+    grid-area: heading;
+    text-align: left;
+    text-indent: 0;
+    letter-spacing: .14em;
+    padding: 0;
+    font: 600 1.375rem/1.35 system-ui, sans-serif;
+  }
+  .footer .copyright::after { display: none; }
+  .footer .container > p.contact-invite {
+    grid-area: invite;
+    margin: 0;
+    text-align: left;
+    font: .9375rem/1.5 system-ui, sans-serif;
+    color: #b6bbca;
+  }
+  .footer .contact-actions { grid-area: actions; }
+  .footer .resume-links { grid-area: resume; }
+  .footer .header-social-links { grid-area: social; }
+  .footer :is(.contact-actions, .resume-links, .header-social-links) {
+    justify-content: center;
+    margin: 0;
+  }
+  .footer .resume-links { margin-top: .25rem; }
+  .footer .container::after {
+    content: "";
+    grid-area: divider;
+    height: 1px;
+    background: #ffffff1c;
+    margin: 1.75rem 0 1.25rem;
+  }
+  .footer .personal-links {
+    grid-area: personal;
+    justify-content: flex-start;
+    margin: 0;
+  }
+}
+
 @media (max-width: 340px) {
-  .contact-actions { flex-direction: column; }
-  .email-actions, .schedule-time { width: 10rem; }
-  .email-actions a { flex: 1; }
+  /* When stacked, place each résumé link directly after its button. */
+  .footer .container { display: grid; justify-items: center; }
+  .footer .contact-actions, .footer .resume-links { display: contents; }
+  .footer .resume-links a:first-child { grid-row: 4; }
 }
 
 /* Certifications and recommendations */
@@ -527,7 +600,8 @@ html.cmdk-open {
   .contact .contact-channels-grid { row-gap: 16px; }
   .contact .php-email-form :is(input, textarea) { font-size: 1rem; }
   .contact .php-email-form button[type=submit] { min-height: 44px; }
-  .contact-actions a, .contact-actions .schedule-time, .copy-email { min-height: 44px; }
+  .contact-actions a, .copy-email { min-height: 44px; }
+  .contact-actions .schedule-time { min-height: 46px; }
   .copy-email { width: 44px; }
   .cmdk-trigger--compact { width: 44px; height: 44px; }
   .footer .resume-links a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; }
@@ -582,7 +656,6 @@ html.cmdk-open {
     padding-bottom: max(2rem, env(safe-area-inset-bottom));
   }
   .footer .container { padding-inline: 1rem; }
-  .resume-links { gap: .75rem; }
   .scroll-top { width: 40px; height: 40px; right: max(.625rem, env(safe-area-inset-right)); }
   .scroll-top.active { bottom: max(.75rem, env(safe-area-inset-bottom)); }
 }
